@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم أحمد حاتم | الطعم الأصلي</title>
+    <style>
+        /* --- إعدادات الألوان والخطوط --- */
+        :root {
+            --gold: #ffc107;
+            --dark-bg: #0b0b0b;
+            --card-bg: #161616;
+            --text-gray: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- الهيدر والقائمة --- */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            margin-right: 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--gold); }
+
+        /* --- الواجهة الرئيسية (Hero) --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+        }
+
+        /* --- قائمة الطعام (Menu) --- */
+        .container { padding: 50px 5%; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s;
+            border: 1px solid #222;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card h3 { margin: 15px 0 5px; }
+
+        .price {
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .btn-order {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover { background: #fff; }
+
+        /* --- قسم التقييمات --- */
+        .reviews-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 20px 0;
+            gap: 20px;
+            scrollbar-width: none; /* إخفاء شريط التمرير */
+        }
+
+        .rev-item {
+            min-width: 180px;
+            height: 180px;
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* --- فوتر --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #050505;
+            border-top: 1px solid #222;
+            color: #555;
+        }
+
+        /* --- تعديلات الجوال --- */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 0.9rem; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">أحمد حاتم 🍔</div>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#menu">المنيو</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>مطعم <span>أحمد حاتم</span></h1>
+        <p>نحن لا نصنع الطعام فقط، نحن نصنع السعادة في كل قضمة.</p>
+    </section>
+
+    <div class="container" id="menu">
+        <h2 class="section-title">قائمة الطعام (المنيو)</h2>
+        <div class="menu-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Burger">
+                <h3>دبل تشيز برجر</h3>
+                <span class="price">4500 SDG</span>
+                <button class="btn-order">اطلب الآن</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1513185158878-8d8c196b7f88?auto=format&fit=crop&w=500&q=80" alt="Burger">
+                <h3>برجر لحم كلاسيك</h3>
+                <span class="price">3800 SDG</span>
+                <button class="btn-order">اطلب الآن</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1610614819513-58e34989848b?auto=format&fit=crop&w=500&q=80" alt="Chicken">
+                <h3>ساندوتش زنجر</h3>
+                <span class="price">4000 SDG</span>
+                <button class="btn-order">اطلب الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">آراء زبائننا</h2>
+        <div class="reviews-scroll">
+            <div class="rev-item">
+                <strong>ماجد</strong>
+                <span style="color:var(--gold)">⭐⭐⭐⭐⭐</span>
+                <p>طعم عالمي</p>
+            </div>
+            <div class="rev-item">
+                <strong>محمد</strong>
+                <span style="color:var(--gold)">⭐⭐⭐⭐⭐</span>
+                <p>نظافة ممتازة</p>
+            </div>
+            <div class="rev-item">
+                <strong>أحمد</strong>
+                <span style="color:var(--gold)">⭐⭐⭐⭐</span>
+                <p>توصيل سريع</p>
+            </div>
+            <div class="rev-item">
+                <strong>ياسر</strong>
+                <span style="color:var(--gold)">⭐⭐⭐⭐⭐</span>
+                <p>أحلى صوص</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>تصميم مطعم أحمد حاتم &copy; 2026</p>
+        <p style="font-size: 0.7rem; margin-top: 10px;">صنع بكل حب لمحبي البرجر</p>
+    </footer>
+
+</body>
+</html>
